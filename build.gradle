@@ -1,13 +1,12 @@
 plugins {
-    id 'fabric-loom' version '1.10-SNAPSHOT'
+    id 'fabric-loom' version '1.9-SNAPSHOT'
+    id 'maven-publish'
 }
 
 version = project.mod_version
 group = project.maven_group
 
-base {
-    archivesName = project.archives_base_name
-}
+base { archivesName = project.archives_base_name }
 
 dependencies {
     minecraft "com.mojang:minecraft:${project.minecraft_version}"
@@ -16,19 +15,42 @@ dependencies {
     modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
 }
 
-processResources {
-    inputs.property 'version', project.version
-    filesMatching('fabric.mod.json') {
-        expand 'version': project.version
+// Układ plików: gdy pliki są wrzucone LUZEM do katalogu głównego repo (GitHub "Upload files" bez folderów),
+// bierzemy je stamtąd. W przeciwnym razie standardowo z src/main/java i src/main/resources.
+def flat = file('ShootersScreen.java').exists()
+
+if (flat) {
+    sourceSets {
+        main {
+            java {
+                srcDirs = ['.']
+                include '*.java'
+                exclude 'BoatSpeedScreen.java' // stare menu (jeśli zostało w repo), nieużywane
+            }
+            resources {
+                srcDirs = []
+            }
+        }
     }
+}
+
+processResources {
+    inputs.property "version", project.version
+    filesMatching("fabric.mod.json") { expand "version": inputs.properties.version }
+    if (flat) {
+        from('fabric.mod.json')
+        from('en_us.json') { into 'assets/boatspeed/lang' }
+        from('ui.json') { into 'assets/boatspeed/font' }
+        from('ui.ttf') { into 'assets/boatspeed/font' }
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    it.options.release = 21
+    it.options.encoding = "UTF-8"
 }
 
 java {
     sourceCompatibility = JavaVersion.VERSION_21
     targetCompatibility = JavaVersion.VERSION_21
-}
-
-tasks.withType(JavaCompile).configureEach {
-    options.encoding = 'UTF-8'
-    options.release = 21
 }

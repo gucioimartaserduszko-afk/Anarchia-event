@@ -1,0 +1,12 @@
+{
+  "key.boatspeed.gui": "Open Boat Speed GUI",
+  "key.boatspeed.speed": "Toggle Boat Speed",
+  "key.boatspeed.record": "Record on/off",
+  "key.boatspeed.follow": "Follow on/off",
+  "category.boatspeed": "Boat Speed",
+  "key.boatspeed.auto": "Toggle AUTO (self-driving)",
+  "key.boatspeed.configs": "Open Configs (saved routes)",
+  "key.boatspeed.nextcfg": "Next saved route",
+  "key.boatspeed.bot": "Full auto",
+  "key.boatspeed.xmas": "Toggle Who Stole Christmas assist"
+}

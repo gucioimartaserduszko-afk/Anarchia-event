@@ -1,17 +1,14 @@
 {
   "schemaVersion": 1,
-  "id": "ktoukradlhud",
+  "id": "boatspeed",
   "version": "${version}",
-  "name": "Kto ukradl swieta - HUD",
-  "description": "Kliencki HUD: rola, zloto, alert o luku, strzalka do NPC.",
+  "name": "Boat Speed",
+  "description": "Boat speed, record and follow.",
   "environment": "client",
-  "entrypoints": {
-    "client": ["pl.example.ktoukradl.HudClient"]
-  },
-  "mixins": ["ktoukradlhud.mixins.json"],
+  "entrypoints": { "client": ["pl.boatspeed.BoatSpeedMod"] },
   "depends": {
-    "fabricloader": ">=0.16.0",
-    "minecraft": "1.21.4",
+    "fabricloader": ">=0.16.10",
+    "minecraft": "~1.21.4",
     "java": ">=21",
     "fabric-api": "*"
   }
