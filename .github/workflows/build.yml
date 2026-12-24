@@ -8,6 +8,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Uloz pliki
+        run: |
+          mkdir -p src/main/java/pl/example/ktoukradl/mixin src/main/resources/assets/ktoukradlhud/lang
+          mv InGameHudMixin.java src/main/java/pl/example/ktoukradl/mixin/
+          mv Config.java ConfigScreen.java HudClient.java NpcTarget.java RoundState.java src/main/java/pl/example/ktoukradl/
+          mv fabric.mod.json ktoukradlhud.mixins.json src/main/resources/
+          mv pl_pl.json src/main/resources/assets/ktoukradlhud/lang/
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
