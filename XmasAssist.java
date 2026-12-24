@@ -92,16 +92,10 @@ public class XmasAssist {
 
     private static void countGold(MinecraftClient mc) {
         int c = 0;
-        final double rangeSq = 24.0 * 24.0;
         for (Entity e : mc.world.getEntities()) {
-            if (e instanceof ItemEntity ie
-                    && norm(ie.getStack().getName().getString()).contains(goldKey)
-                    && ie.squaredDistanceTo(mc.player) <= rangeSq) {
-                c++;
-            }
+            if (e instanceof ItemEntity ie && norm(ie.getStack().getName().getString()).contains(goldKey)) c++;
         }
-        // Liczba obiektów złota w promieniu 24 bloków, a nie serwerowy postęp zadania.
-        goldSeen = c;
+        goldSeen = c; // tyle widać teraz w pobliżu (serwer sam liczy Twój faktyczny postęp 0/10 w swoim HUD-zie)
     }
 
     /** Ramki wokół leżącego złota w zasięgu widzenia (do narysowania przez TrailRenderer). */

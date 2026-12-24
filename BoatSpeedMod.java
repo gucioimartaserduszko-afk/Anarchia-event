@@ -87,12 +87,11 @@ public class BoatSpeedMod implements ClientModInitializer {
     private static int lostTicks = 0;
     private static AbstractBoatEntity lastBoat = null;
 
-    private static KeyBinding openGui, openCfgGui, nextCfg, toggleSpeed, toggleRecord, toggleFollow, toggleAuto, toggleBot, toggleXmas;
+    private static KeyBinding openGui, nextCfg, toggleSpeed, toggleRecord, toggleFollow, toggleAuto, toggleBot, toggleXmas;
 
     @Override
     public void onInitializeClient() {
         openGui = reg("key.boatspeed.gui", GLFW.GLFW_KEY_RIGHT_SHIFT);
-        openCfgGui = reg("key.boatspeed.configs", GLFW.GLFW_KEY_UNKNOWN);
         nextCfg = reg("key.boatspeed.nextcfg", GLFW.GLFW_KEY_UNKNOWN);
         toggleSpeed = reg("key.boatspeed.speed", GLFW.GLFW_KEY_UNKNOWN);
         toggleRecord = reg("key.boatspeed.record", GLFW.GLFW_KEY_UNKNOWN);
@@ -489,16 +488,6 @@ public class BoatSpeedMod implements ClientModInitializer {
         MinecraftClient mc = MinecraftClient.getInstance();
         if (mc.player == null || mc.options.hudHidden) return;
 
-        // Xmas Assist: lokalny licznik znalezionych obiektów złota w pobliżu.
-        if (XmasAssist.enabled && XmasAssist.highlightGold) {
-            String goldText = "Złoto w pobliżu: " + XmasAssist.goldSeen;
-            int gx = 8;
-            int gy = mc.getWindow().getScaledHeight() - 42;
-            int gw = mc.textRenderer.getWidth(goldText);
-            ctx.fill(gx - 4, gy - 3, gx + gw + 4, gy + 11, 0xB0201800);
-            ctx.drawTextWithShadow(mc.textRenderer, goldText, gx, gy, 0xFFFFD83D);
-        }
-
         String text;
         int color;
         if (recording) {
@@ -533,7 +522,6 @@ public class BoatSpeedMod implements ClientModInitializer {
 
     private static void tick(MinecraftClient mc) {
         while (openGui.wasPressed()) mc.setScreen(new ShootersScreen(0));
-        while (openCfgGui.wasPressed()) mc.setScreen(new ShootersScreen(3));
         while (nextCfg.wasPressed()) cycleConfig(mc);
         while (toggleSpeed.wasPressed()) {
             speedEnabled = !speedEnabled;
